@@ -847,3 +847,9 @@ async def test_lat_lng_survive_onto_the_wire(ebird_http):
     assert sent.startswith(f"{handlers.EBIRD_API}/data/obs/geo/recent/amecro?")
     assert "lat=1.5" in sent
     assert "lng=2.5" in sent
+
+
+def test_type_description_defaults_to_the_portal_text():
+    from app import settings
+
+    assert settings.INTEGRATION_TYPE_DESCRIPTION == "Community bird sightings, filtered by location, region or species."
